@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#065f46">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Kasir Pangkalan Gas LPG</title>
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #ecfdf5;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --warning: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 84px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==================== AUTH SCREEN ==================== */
+        #auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #065f46 100%);
+        }
+
+        .auth-card {
+            background: var(--card);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .auth-logo {
+            width: 56px;
+            height: 56px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 14px;
+            font-weight: bold;
+        }
+
+        .auth-title {
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 4px;
+            margin-bottom: 22px;
+        }
+
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #ffffff;
+            color: #1f2937;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-google:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-google:active {
+            transform: scale(0.99);
+        }
+
+        .btn-google svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .google-selector-wrapper {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .google-selector-wrapper.expanded {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.14);
+        }
+
+        .google-selector-wrapper .btn-google {
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .google-inside-dropdown {
+            border-top: 1px solid var(--border);
+            background: #f8fafc;
+            padding: 10px;
+        }
+
+        .saved-accounts-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .saved-acc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: all 0.15s;
+        }
+
+        .saved-acc-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .saved-acc-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .saved-acc-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .saved-acc-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .saved-acc-email {
+            font-size: 0.74rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==================== HEADER & APP ==================== */
+        header {
+            background: linear-gradient(135deg, #065f46, #047857);
+            color: #ffffff;
+            padding: 12px 0;
+            box-shadow: 0 4px 16px rgba(6, 78, 59, 0.16);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+        }
+
+        .brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            font-size: 0.74rem;
+            color: #d1fae5;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .kasir-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-status-group {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .badge-pill {
+            background: transparent;
+            color: #ecfdf5;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .badge-pill + .badge-pill {
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .nav-btn-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-header {
+            background: #ffffff;
+            color: #065f46;
+            border: 1px solid transparent;
+            padding: 7px 11px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-header:hover {
+            background: #f0fdf4;
+            transform: translateY(-1px);
+        }
+
+        .btn-header-ghost {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: none;
+        }
+
+        .btn-header-ghost:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-header-danger {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .btn-header-danger:hover {
+            background: #fee2e2;
+        }
+
+        /* ==================== BOTTOM NAV (MOBILE & QUICK SWITCH) ==================== */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+            z-index: 45;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .bottom-nav-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 6px 4px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .bottom-nav-btn .nav-ico {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .bottom-nav-btn.active {
+            color: var(--primary-dark);
+            background: var(--primary-light);
+        }
+
+        @media (min-width: 900px) {
+            body {
+                padding-bottom: 40px;
+            }
+            .mobile-bottom-nav {
+                display: none;
+            }
+        }
+
+        /* ==================== STATISTIK & LAYOUT UTAMA ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.01em;
+        }
+
+        .stat-value {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .stat-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .quick-stock-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .btn-stock-quick {
+            flex: 1;
+            border: none;
+            border-radius: 9px;
+            padding: 6px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-stock-plus {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-stock-plus:hover {
+            background: #d1fae5;
+        }
+
+        .btn-stock-minus {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .btn-stock-minus:hover {
+            background: #fee2e2;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .main-grid {
+                grid-template-columns: 380px 1fr;
+                align-items: start;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            margin-bottom: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .qty-btn:active {
+            background: #e2e8f0;
+        }
+
+        .total-preview {
+            background: var(--primary-light);
+            border: 1px solid #a7f3d0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-preview-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #065f46;
+        }
+
+        .total-preview-val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #047857;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ==================== TABLE & TABS ==================== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        th, td {
+            padding: 10px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .pill-lunas {
+            background: #dcfce7;
+            color: #166534;
+            padding: 3px 8px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .pill-hutang {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 8px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .btn-mini {
+            border: none;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .btn-mini-ok {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .btn-mini-del {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .sheet-help-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.76rem;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .sheet-script-pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+            max-height: 130px;
+            overflow: auto;
+            white-space: pre;
+            margin: 8px 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .sheet-actions-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sheet-actions-row .btn-secondary {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .google-account-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .google-account-row:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .google-account-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        /* ==================== TOAST ==================== */
+        #toast-box {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            z-index: 90;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            max-width: 90vw;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== LAYAR MASUK / DAFTAR AKUN GOOGLE ==================== -->
+    <section id="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">🔥</div>
+            <h1 class="auth-title">Kasir Pangkalan Gas LPG</h1>
+            <p class="auth-subtitle">Daftar atau masuk langsung menggunakan Akun Google di HP Anda</p>
+
+            <div class="google-selector-wrapper" id="google-selector-wrapper">
+                <button type="button" class="btn-google" id="btn-google-native" onclick="triggerNativeGoogleSignIn()">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                    </svg>
+                    <span>Pilih Akun Google di HP</span>
+                </button>
+
+                <div id="inline-google-picker" class="google-inside-dropdown">
+                    <div class="saved-accounts-title" style="margin-bottom:8px;">Pilih Akun Google</div>
+                    <div id="saved-google-list"></div>
+
+                    <button type="button" id="btn-inline-add-email" class="saved-acc-item" style="width:100%;text-align:left;background:#ffffff;border-style:dashed;margin-bottom:0;" onclick="toggleInlineEmailForm()">
+                        <div class="saved-acc-info">
+                            <div class="saved-acc-avatar" style="background:#e2e8f0;color:#0f172a;">+</div>
+                            <div>
+                                <div class="saved-acc-name">Gunakan / Daftarkan Email Google Lain</div>
+                                <div class="saved-acc-email">Ketuk untuk pilih atau ketik alamat @gmail.com</div>
+                            </div>
+                        </div>
+                        <span style="font-size:0.76rem;font-weight:700;color:var(--primary);">Pilih</span>
+                    </button>
+
+                    <form id="inline-google-email-form" class="hidden" style="margin-top: 10px; background:#ffffff; padding:12px; border-radius:12px; border:1px solid var(--border);">
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label class="form-label" for="inline-google-email">Email Akun Google</label>
+                            <input type="email" id="inline-google-email" name="email" autocomplete="email" class="form-input" required placeholder="Ketuk di sini untuk pilih email HP">
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px;">
+                            <label class="form-label" for="inline-google-name">Nama Kasir (Opsional)</label>
+                            <input type="text" id="inline-google-name" name="name" autocomplete="name" class="form-input" placeholder="Contoh: Kasir Pangkalan 1">
+                        </div>
+                        <button type="submit" id="inline-google-submit" class="btn-primary" style="padding:10px 14px;font-size:0.86rem;">Daftar &amp; Masuk dengan Email Ini</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APLIKASI KASIR UTAMA ==================== -->
+    <div id="app-screen" class="hidden">
+        <header>
+            <div class="container header-inner">
+                <div>
+                    <div class="brand-title">🔥 Kasir Pangkalan Gas LPG</div>
+                    <div class="brand-sub">
+                        <span class="kasir-dot"></span>
+                        <span id="active-user-label">Kasir: -</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="nav-status-group" aria-label="Status Sistem">
+                        <div class="badge-pill" id="sheet-status-badge">📊 Sheet: Belum Terhubung</div>
+                        <div class="badge-pill" id="header-price-badge">Harga: Rp 26.000 / Tabung</div>
+                    </div>
+                    <div class="nav-btn-group" aria-label="Aksi Utama">
+                        <button type="button" class="btn-header" onclick="openStockModal('add')">＋ Stok</button>
+                        <button type="button" class="btn-header btn-header-ghost" onclick="openStockModal('subtract')">－ Stok</button>
+                        <button type="button" class="btn-header btn-header-ghost" onclick="openSettingsModal()">⚙️ Pengaturan</button>
+                        <button type="button" class="btn-header btn-header-danger" onclick="logoutUser()">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Ringkasan Statistik -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Sisa Stok Tabung Isi</div>
+                    <div class="stat-value" id="stat-stock">0 Tabung</div>
+                    <div class="stat-sub" id="stat-empty">Tabung kosong: 0</div>
+                    <div class="quick-stock-actions">
+                        <button type="button" class="btn-stock-quick btn-stock-plus" onclick="openStockModal('add')">+ Tambah</button>
+                        <button type="button" class="btn-stock-quick btn-stock-minus" onclick="openStockModal('subtract')">- Kurangi</button>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Penjualan Hari Ini</div>
+                    <div class="stat-value" id="stat-today-sales">Rp 0</div>
+                    <div class="stat-sub" id="stat-today-qty">0 Tabung terjual hari ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Uang Masuk (Lunas)</div>
+                    <div class="stat-value" id="stat-total-paid">Rp 0</div>
+                    <div class="stat-sub">Semua transaksi lunas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Piutang / Belum Lunas</div>
+                    <div class="stat-value" id="stat-total-debt" style="color: var(--warning);">Rp 0</div>
+                    <div class="stat-sub" id="stat-debt-count">0 pelanggan belum lunas</div>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <!-- Kolom Kiri: Form Transaksi Baru -->
+                <div id="section-pos-form">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Catat Penjualan Gas</span>
+                        </div>
+                        <form id="sale-form">
+                            <div class="form-group">
+                                <label class="form-label" for="buyer-name">Nama Pembeli / Warung</label>
+                                <input type="text" id="buyer-name" class="form-input" required placeholder="Contoh: Ibu Siti / Umum">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sale-qty">Jumlah Tabung (3 Kg)</label>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn" onclick="adjustSaleQty(-1)">-</button>
+                                    <input type="number" id="sale-qty" class="form-input" value="1" min="1" required style="text-align: center; font-weight: 800; font-size: 1.05rem;">
+                                    <button type="button" class="qty-btn" onclick="adjustSaleQty(1)">+</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="payment-status">Status Pembayaran</label>
+                                <select id="payment-status" class="form-input">
+                                    <option value="Lunas">Lunas (Tunai / Transfer)</option>
+                                    <option value="Hutang">Belum Lunas (Hutang)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sale-note">Catatan (Opsional)</label>
+                                <input type="text" id="sale-note" class="form-input" placeholder="Contoh: Tukar tabung kosong">
+                            </div>
+
+                            <div class="total-preview">
+                                <span class="total-preview-label">Total Bayar:</span>
+                                <span class="total-preview-val" id="sale-total-preview">Rp 26.000</span>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Simpan Transaksi Penjualan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Laporan, Hutang & Riwayat Stok -->
+                <div id="section-reports">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Laporan &amp; Riwayat</span>
+                            <button type="button" class="btn-secondary" onclick="exportCSV()">📥 Unduh Excel (CSV)</button>
+                        </div>
+
+                        <div class="tabs">
+                            <button type="button" id="tab-sales" class="tab-btn active" onclick="switchTab('sales')">Riwayat Penjualan</button>
+                            <button type="button" id="tab-debt" class="tab-btn" onclick="switchTab('debt')">Daftar Hutang</button>
+                            <button type="button" id="tab-stock" class="tab-btn" onclick="switchTab('stock')">Riwayat Stok (+/-)</button>
+                        </div>
+
+                        <div id="panel-sales" class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Pembeli</th>
+                                        <th>Qty</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sales-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="panel-debt" class="table-wrap hidden">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Pembeli</th>
+                                        <th>Jumlah</th>
+                                        <th>Tagihan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="debt-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="panel-stock" class="table-wrap hidden">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Jenis</th>
+                                        <th>Perubahan</th>
+                                        <th>Keterangan</th>
+                                        <th>Oleh</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stock-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="mobile-bottom-nav" aria-label="Navigasi Bawah">
+            <button type="button" id="bnav-kasir" class="bottom-nav-btn active" onclick="navigateBottom('kasir')">
+                <span class="nav-ico">🧾</span>
+                <span>Kasir</span>
+            </button>
+            <button type="button" id="bnav-riwayat" class="bottom-nav-btn" onclick="navigateBottom('riwayat')">
+                <span class="nav-ico">📋</span>
+                <span>Riwayat</span>
+            </button>
+            <button type="button" id="bnav-stok" class="bottom-nav-btn" onclick="navigateBottom('stok')">
+                <span class="nav-ico">📦</span>
+                <span>Stok</span>
+            </button>
+            <button type="button" id="bnav-atur" class="bottom-nav-btn" onclick="navigateBottom('atur')">
+                <span class="nav-ico">⚙️</span>
+                <span>Sheet &amp; Harga</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL PILIH / DAFTAR EMAIL GOOGLE ==================== -->
+    <div id="google-signin-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                    </svg>
+                    <span class="modal-title">Pilih Akun Google</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeGoogleSignInModal()">✕</button>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 12px;">
+                Pilih akun Google untuk melanjutkan ke <strong>Kasir Pangkalan Gas LPG</strong>:
+            </p>
+
+            <div id="modal-google-accounts-list" style="margin-bottom: 10px;"></div>
+
+            <button type="button" id="btn-show-add-google" class="google-account-row" style="width:100%;text-align:left;" onclick="toggleNewGoogleForm(true)">
+                <div class="google-account-avatar" style="background:#f1f5f9;color:#334155;">+</div>
+                <div>
+                    <div style="font-size:0.86rem;font-weight:700;color:var(--text);">Gunakan akun Google lain</div>
+                    <div style="font-size:0.74rem;color:var(--muted);">Ketuk untuk memilih atau mengetik email Gmail Anda</div>
+                </div>
+            </button>
+
+            <form id="google-oauth-form" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <div class="form-group">
+                    <label class="form-label" for="google-user-email">Alamat Email Google (@gmail.com)</label>
+                    <input type="email" id="google-user-email" name="email" autocomplete="email" class="form-input" required placeholder="Ketuk kotak ini untuk pilih email HP">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="google-user-name">Nama Pengguna / Kasir (Opsional)</label>
+                    <input type="text" id="google-user-name" name="name" autocomplete="name" class="form-input" placeholder="Otomatis dari email jika dikosongkan">
+                </div>
+                <button type="submit" id="google-submit-btn" class="btn-primary">Lanjutkan dengan Akun Ini</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / KURANGI STOK ==================== -->
+    <div id="stock-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title" id="stock-modal-title">Penyesuaian Stok Tabung Gas</span>
+                <button type="button" class="modal-close" onclick="closeStockModal()">✕</button>
+            </div>
+            <form id="stock-form">
+                <div class="form-group">
+                    <label class="form-label" for="stock-mode">Aksi Stok</label>
+                    <select id="stock-mode" class="form-input" onchange="updateStockModalLabels()">
+                        <option value="add">Tambah Stok (+)</option>
+                        <option value="subtract">Kurangi Stok (-)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="stock-target">Jenis Tabung yang Diubah</label>
+                    <select id="stock-target" class="form-input" onchange="updateStockModalLabels()">
+                        <option value="filled">Tabung Isi (Siap Jual)</option>
+                        <option value="empty">Tabung Kosong</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="add-stock-qty">Jumlah Tabung</label>
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn" onclick="adjustStockModalQty(-1)">-</button>
+                        <input type="number" id="add-stock-qty" class="form-input" min="1" value="10" required style="text-align:center;font-weight:800;">
+                        <button type="button" class="qty-btn" onclick="adjustStockModalQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="add-stock-note">Keterangan</label>
+                    <input type="text" id="add-stock-note" class="form-input" placeholder="Contoh: Kiriman agen / Koreksi stok fisik">
+                </div>
+                <button type="submit" id="stock-submit-btn" class="btn-primary">Simpan Perubahan Stok</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENGATURAN HARGA & GOOGLE SHEET ==================== -->
+    <div id="settings-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="modal-title">Pengaturan Harga &amp; Google Sheet</span>
+                <button type="button" class="modal-close" onclick="closeSettingsModal()">✕</button>
+            </div>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label class="form-label" for="setting-price">Harga Jual per Tabung (Rp)</label>
+                    <input type="number" id="setting-price" class="form-input" min="1000" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="setting-sheet-url">URL Webhook Google Apps Script</label>
+                    <input type="url" id="setting-sheet-url" class="form-input" placeholder="https://script.google.com/macros/s/.../exec">
+                </div>
+
+                <div class="sheet-help-box">
+                    <div style="font-weight: 700; margin-bottom: 4px;">Cara Hubungkan ke Google Sheet:</div>
+                    <div>1. Buka Google Sheet Anda &rarr; <strong>Ekstensi (Extensions)</strong> &rarr; <strong>Apps Script</strong>.</div>
+                    <div>2. Tempel kode di bawah, klik <strong>Deploy</strong> &rarr; <strong>New deployment</strong> &rarr; <strong>Web app</strong> (Access: <em>Anyone</em>).</div>
+                    <div>3. Salin URL Web App dan tempel ke kolom di atas (mendukung simpan &amp; muat <strong>Akun Kasir</strong>, <strong>Penjualan</strong>, dan <strong>Stok</strong>).</div>
+                    <div id="apps-script-code" class="sheet-script-pre">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('AkunKasir');
+  var accounts = [];
+  if (sheet && sheet.getLastRow() > 1) {
+    var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i][0]) {
+        accounts.push({
+          email: String(rows[i][0]).trim().toLowerCase(),
+          name: String(rows[i][1] || '').trim(),
+          username: String(rows[i][0]).split('@')[0],
+          provider: 'google'
+        });
+      }
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, accounts: accounts })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  var sheetName = data.sheetTab || 'Penjualan';
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  if (sheetName === 'AkunKasir') {
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Email', 'Nama Kasir', 'Waktu Daftar']);
+    }
+    var email = String(data.email || '').trim().toLowerCase();
+    if (email) {
+      var lastRow = sheet.getLastRow();
+      var foundRow = -1;
+      if (lastRow > 1) {
+        var existing = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+        for (var i = 0; i < existing.length; i++) {
+          if (String(existing[i][0]).trim().toLowerCase() === email) {
+            foundRow = i + 2;
+            break;
+          }
+        }
+      }
+      if (foundRow > 0) {
+        sheet.getRange(foundRow, 2, 1, 2).setValues([[data.name || '', new Date()]]);
+      } else {
+        sheet.appendRow([email, data.name || '', new Date()]);
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Waktu Kirim', 'ID / Jenis', 'Tanggal', 'Jam', 'Pembeli / Keterangan', 'Jumlah', 'Total / Perubahan', 'Status', 'Kasir']);
+  }
+  sheet.appendRow([
+    new Date(),
+    data.id || data.type || '',
+    data.dateStr || '',
+    data.timeStr || '',
+    data.buyer || data.note || '',
+    data.qty || 0,
+    data.total || data.deltaText || 0,
+    data.status || '',
+    data.cashier || data.by || ''
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}</div>
+                    <div class="sheet-actions-row">
+                        <button type="button" class="btn-secondary" onclick="copyAppsScriptCode()">📋 Salin Kode Script</button>
+                        <button type="button" class="btn-secondary" onclick="syncAllDataToGoogleSheet()">🔄 Kirim Semua ke Sheet</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-box" class="hidden"></div>
+
+    <script>
+        // ==================== STATE APLIKASI ====================
+        var LOCAL_STORAGE_KEY = 'kasir_gas_pangkalan_v6_empty_stock';
+        var PERSISTENT_ACCOUNTS_KEY = 'kasir_gas_saved_google_accounts_v1';
+        var DEFAULT_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxF6cnmYgrQWO_KJkF7z-Ax0tqAp9l7D9WDifqx8Q5IkNsZ4I8to7wrPZGpAKQGIm81/exec';
+
+        var authState = {
+            accounts: [],
+            currentUser: null
+        };
+
+        var appState = {
+            pricePerUnit: 26000,
+            stockFilled: 0,
+            stockEmpty: 0,
+            sheetWebhookUrl: DEFAULT_SHEET_WEBHOOK_URL,
+            sales: [],
+            stockLogs: []
+        };
+
+        // ==================== PENYIMPANAN LOKAL INSTAN ====================
+        function formatRupiah(num) {
+            return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function showToast(msg) {
+            var el = document.getElementById('toast-box');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function() {
+                el.classList.add('hidden');
+            }, 2600);
+        }
+
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    authState: authState,
+                    appState: appState
+                }));
+                localStorage.setItem(PERSISTENT_ACCOUNTS_KEY, JSON.stringify(authState.accounts || []));
+            } catch (e) {}
+        }
+
+        function loadLocalBackup() {
+            try {
+                var persistentRaw = localStorage.getItem(PERSISTENT_ACCOUNTS_KEY);
+                if (persistentRaw) {
+                    var persistentAccs = JSON.parse(persistentRaw);
+                    if (Array.isArray(persistentAccs)) {
+                        authState.accounts = persistentAccs;
+                    }
+                }
+                var raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return;
+                var parsed = JSON.parse(raw);
+                if (parsed.authState) {
+                    var savedAccs = Array.isArray(parsed.authState.accounts) ? parsed.authState.accounts : [];
+                    savedAccs.forEach(function(acc) {
+                        if (acc && acc.email && !authState.accounts.some(function(a) { return a.email.toLowerCase() === acc.email.toLowerCase(); })) {
+                            authState.accounts.push(acc);
+                        }
+                    });
+                    authState.currentUser = parsed.authState.currentUser || null;
+                }
+                if (parsed.appState) {
+                    appState.pricePerUnit = Number(parsed.appState.pricePerUnit) || 26000;
+                    appState.stockFilled = Number.isFinite(Number(parsed.appState.stockFilled)) ? Number(parsed.appState.stockFilled) : 0;
+                    appState.stockEmpty = Number.isFinite(Number(parsed.appState.stockEmpty)) ? Number(parsed.appState.stockEmpty) : 0;
+                    appState.sheetWebhookUrl = (parsed.appState.sheetWebhookUrl && parsed.appState.sheetWebhookUrl.trim()) || DEFAULT_SHEET_WEBHOOK_URL;
+                    appState.sales = Array.isArray(parsed.appState.sales) ? parsed.appState.sales : [];
+                    appState.stockLogs = Array.isArray(parsed.appState.stockLogs) ? parsed.appState.stockLogs : [];
+                }
+            } catch (e) {}
+        }
+
+        function saveStateToCloud() {
+            saveLocalBackup();
+        }
+
+        // ==================== OTENTIKASI AKUN GOOGLE ====================
+        function setInsideGooglePickerOpen(open) {
+            var picker = document.getElementById('inline-google-picker');
+            var wrap = document.getElementById('google-selector-wrapper');
+            if (!picker || !wrap) return;
+            if (open) {
+                picker.classList.remove('hidden');
+                wrap.classList.add('expanded');
+            } else {
+                picker.classList.add('hidden');
+                wrap.classList.remove('expanded');
+            }
+        }
+
+        function triggerNativeGoogleSignIn() {
+            var picker = document.getElementById('inline-google-picker');
+            if (picker && !picker.classList.contains('hidden')) {
+                setInsideGooglePickerOpen(false);
+                return;
+            }
+            setInsideGooglePickerOpen(true);
+            renderSavedGoogleAccounts();
+            if (!authState.accounts.length) {
+                toggleInlineEmailForm(true);
+            }
+        }
+
+        function toggleInlineEmailForm(forceOpen) {
+            setInsideGooglePickerOpen(true);
+            var form = document.getElementById('inline-google-email-form');
+            if (!form) return;
+            var shouldShow = typeof forceOpen === 'boolean' ? forceOpen : form.classList.contains('hidden');
+            if (shouldShow) {
+                form.classList.remove('hidden');
+                setTimeout(function() {
+                    var el = document.getElementById('inline-google-email');
+                    if (el) el.focus();
+                }, 50);
+            } else {
+                form.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('inline-google-email-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var emailEl = document.getElementById('inline-google-email');
+            var nameEl = document.getElementById('inline-google-name');
+            var submitBtn = document.getElementById('inline-google-submit');
+
+            var email = emailEl.value.trim().toLowerCase();
+            var name = nameEl.value.trim();
+
+            if (!email || email.indexOf('@') === -1) {
+                showToast('Masukkan alamat email Google yang valid.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses...';
+
+            document.getElementById('inline-google-email-form').reset();
+            document.getElementById('inline-google-email-form').classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Daftar & Masuk dengan Email Ini';
+
+            registerAndLoginGoogleAccount(email, name);
+        });
+
+        function registerAndLoginGoogleAccount(rawEmail, rawName) {
+            var email = (rawEmail || '').trim().toLowerCase();
+            var name = (rawName || '').trim();
+            if (!name && email) {
+                name = email.split('@')[0];
+            }
+
+            var existing = authState.accounts.find(function(acc) {
+                return acc.email.toLowerCase() === email;
+            });
+
+            if (!existing) {
+                existing = {
+                    name: name,
+                    username: email.split('@')[0],
+                    email: email,
+                    provider: 'google'
+                };
+                authState.accounts.push(existing);
+            } else {
+                existing.name = name || existing.name;
+                existing.provider = 'google';
+            }
+
+            saveLocalBackup();
+            sendAccountToGoogleSheet(existing);
+            renderSavedGoogleAccounts();
+            completeLoginSession(existing, true);
+        }
+
+        function toggleNewGoogleForm(show) {
+            var form = document.getElementById('google-oauth-form');
+            var addBtn = document.getElementById('btn-show-add-google');
+            if (show) {
+                form.classList.remove('hidden');
+                if (addBtn) addBtn.classList.add('hidden');
+                setTimeout(function() {
+                    var emailEl = document.getElementById('google-user-email');
+                    if (emailEl) emailEl.focus();
+                }, 50);
+            } else {
+                form.classList.add('hidden');
+                if (addBtn) addBtn.classList.remove('hidden');
+            }
+        }
+
+        function renderModalGoogleAccountsList() {
+            var container = document.getElementById('modal-google-accounts-list');
+            if (!container) return;
+            if (!authState.accounts.length) {
+                container.innerHTML = '';
+                return;
+            }
+            var colors = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777'];
+            container.innerHTML = authState.accounts.map(function(acc, idx) {
+                var initial = (acc.name || acc.email || 'G').charAt(0).toUpperCase();
+                var bg = colors[idx % colors.length];
+                return '<div class="google-account-row" onclick="selectGoogleAccountFromModal(' + idx + ')">' +
+                    '<div class="google-account-avatar" style="background:' + bg + ';">' + initial + '</div>' +
+                    '<div style="overflow:hidden;flex:1;">' +
+                        '<div style="font-size:0.88rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(acc.name) + '</div>' +
+                        '<div style="font-size:0.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(acc.email) + '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function selectGoogleAccountFromModal(index) {
+            var acc = authState.accounts[index];
+            if (acc) {
+                closeGoogleSignInModal();
+                completeLoginSession(acc, true);
+            }
+        }
+
+        function closeGoogleSignInModal() {
+            document.getElementById('google-signin-modal').classList.add('hidden');
+        }
+
+        document.getElementById('google-oauth-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var emailEl = document.getElementById('google-user-email');
+            var nameEl = document.getElementById('google-user-name');
+            var submitBtn = document.getElementById('google-submit-btn');
+
+            var email = emailEl.value.trim().toLowerCase();
+            var name = nameEl.value.trim();
+
+            if (!email || email.indexOf('@') === -1) {
+                showToast('Masukkan alamat email Google yang valid.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mendaftarkan...';
+
+            closeGoogleSignInModal();
+            document.getElementById('google-oauth-form').reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Daftar & Masuk';
+
+            registerAndLoginGoogleAccount(email, name);
+        });
+
+        function completeLoginSession(account, notify) {
+            authState.currentUser = account;
+            saveLocalBackup();
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            document.getElementById('active-user-label').textContent = 'Kasir: ' + account.name + ' (' + account.email + ')';
+            if (notify) {
+                showToast('Selamat datang, ' + account.name + '!');
+            }
+            renderDashboard();
+        }
+
+        function renderSavedGoogleAccounts() {
+            var list = document.getElementById('saved-google-list');
+            if (!list) return;
+            if (!authState.accounts.length) {
+                list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">Belum ada akun Google tersimpan. Ketuk tombol di bawah untuk memilih atau mengetik email Google Anda.</div>';
+                return;
+            }
+            list.innerHTML = authState.accounts.map(function(acc, idx) {
+                var initial = (acc.name || acc.email || 'G').charAt(0).toUpperCase();
+                return '<div class="saved-acc-item" onclick="loginSavedAccount(' + idx + ')">' +
+                    '<div class="saved-acc-info">' +
+                        '<div class="saved-acc-avatar">' + initial + '</div>' +
+                        '<div>' +
+                            '<div class="saved-acc-name">' + escapeHtml(acc.name) + '</div>' +
+                            '<div class="saved-acc-email">' + escapeHtml(acc.email) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<span style="font-size:0.76rem;font-weight:700;color:var(--primary);">Masuk →</span>' +
+                '</div>';
+            }).join('');
+        }
+
+        function loginSavedAccount(index) {
+            var acc = authState.accounts[index];
+            if (acc) {
+                completeLoginSession(acc, true);
+            }
+        }
+
+        function logoutUser() {
+            authState.currentUser = null;
+            saveLocalBackup();
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            renderSavedGoogleAccounts();
+            showToast('Anda telah keluar dari sesi kasir.');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==================== LOGIKA TRANSAKSI & STOK ====================
+        function updateSalePreview() {
+            var qty = parseInt(document.getElementById('sale-qty').value, 10) || 0;
+            var total = qty * appState.pricePerUnit;
+            document.getElementById('sale-total-preview').textContent = formatRupiah(total);
+        }
+
+        function adjustSaleQty(delta) {
+            var input = document.getElementById('sale-qty');
+            var current = parseInt(input.value, 10) || 1;
+            var next = Math.max(1, current + delta);
+            input.value = next;
+            updateSalePreview();
+        }
+
+        document.getElementById('sale-qty').addEventListener('input', updateSalePreview);
+
+        document.getElementById('sale-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var buyer = document.getElementById('buyer-name').value.trim();
+            var qty = parseInt(document.getElementById('sale-qty').value, 10) || 0;
+            var status = document.getElementById('payment-status').value;
+            var note = document.getElementById('sale-note').value.trim();
+
+            if (!buyer || qty < 1) return;
+
+            if (qty > appState.stockFilled) {
+                showToast('Stok tabung isi tidak mencukupi (Sisa: ' + appState.stockFilled + ').');
+                return;
+            }
+
+            var now = new Date();
+            var saleRecord = {
+                id: 'TRX-' + Date.now(),
+                dateStr: now.toLocaleDateString('id-ID'),
+                timeStr: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                buyer: buyer,
+                qty: qty,
+                price: appState.pricePerUnit,
+                total: qty * appState.pricePerUnit,
+                status: status,
+                note: note,
+                cashier: authState.currentUser ? authState.currentUser.name : 'Kasir'
+            };
+
+            appState.stockFilled -= qty;
+            appState.stockEmpty += qty;
+            appState.sales.unshift(saleRecord);
+
+            document.getElementById('sale-form').reset();
+            document.getElementById('sale-qty').value = 1;
+            updateSalePreview();
+
+            saveStateToCloud();
+            renderDashboard();
+            sendToGoogleSheet(saleRecord);
+            showToast('Penjualan ' + qty + ' tabung untuk ' + buyer + ' tersimpan!');
+        });
+
+        function markAsPaid(saleId) {
+            var item = appState.sales.find(function(s) { return s.id === saleId; });
+            if (item) {
+                item.status = 'Lunas';
+                saveStateToCloud();
+                renderDashboard();
+                showToast('Transaksi ' + item.buyer + ' ditandai LUNAS.');
+            }
+        }
+
+        function deleteSale(saleId) {
+            var idx = appState.sales.findIndex(function(s) { return s.id === saleId; });
+            if (idx !== -1) {
+                var removed = appState.sales[idx];
+                appState.stockFilled += removed.qty;
+                appState.stockEmpty = Math.max(0, appState.stockEmpty - removed.qty);
+                appState.sales.splice(idx, 1);
+                saveStateToCloud();
+                renderDashboard();
+                showToast('Transaksi dibatalkan & stok dikembalikan.');
+            }
+        }
+
+        // ==================== MODAL TAMBAH / KURANGI STOK & PENGATURAN ====================
+        function openStockModal(initialMode) {
+            var modeSel = document.getElementById('stock-mode');
+            var targetSel = document.getElementById('stock-target');
+            modeSel.value = initialMode === 'subtract' ? 'subtract' : 'add';
+            targetSel.value = 'filled';
+            document.getElementById('add-stock-qty').value = 1;
+            updateStockModalLabels();
+            document.getElementById('stock-modal').classList.remove('hidden');
+        }
+
+        function closeStockModal() {
+            document.getElementById('stock-modal').classList.add('hidden');
+        }
+
+        function adjustStockModalQty(delta) {
+            var input = document.getElementById('add-stock-qty');
+            var current = parseInt(input.value, 10) || 1;
+            input.value = Math.max(1, current + delta);
+        }
+
+        function updateStockModalLabels() {
+            var mode = document.getElementById('stock-mode').value;
+            var target = document.getElementById('stock-target').value;
+            var targetText = target === 'empty' ? 'Tabung Kosong' : 'Tabung Isi';
+            var modeText = mode === 'subtract' ? 'Kurangi Stok' : 'Tambah Stok';
+            document.getElementById('stock-modal-title').textContent = modeText + ' (' + targetText + ')';
+            document.getElementById('stock-submit-btn').textContent = 'Simpan ' + modeText + ' ' + targetText;
+        }
+
+        document.getElementById('stock-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var mode = document.getElementById('stock-mode').value;
+            var target = document.getElementById('stock-target').value;
+            var qty = parseInt(document.getElementById('add-stock-qty').value, 10) || 0;
+            var noteInput = document.getElementById('add-stock-note').value.trim();
+
+            if (qty < 1) return;
+
+            var isFilled = target === 'filled';
+            var currentStock = isFilled ? appState.stockFilled : appState.stockEmpty;
+            var labelJenis = isFilled ? 'Tabung Isi' : 'Tabung Kosong';
+
+            if (mode === 'subtract' && qty > currentStock) {
+                showToast('Stok ' + labelJenis + ' tidak cukup untuk dikurangi (Sisa: ' + currentStock + ').');
+                return;
+            }
+
+            if (mode === 'add') {
+                if (isFilled) appState.stockFilled += qty;
+                else appState.stockEmpty += qty;
+            } else {
+                if (isFilled) appState.stockFilled -= qty;
+                else appState.stockEmpty -= qty;
+            }
+
+            var now = new Date();
+            var defaultNote = (mode === 'add' ? 'Penambahan ' : 'Pengurangan ') + labelJenis;
+            appState.stockLogs.unshift({
+                time: now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                type: mode === 'add' ? 'Tambah (' + labelJenis + ')' : 'Kurangi (' + labelJenis + ')',
+                deltaText: (mode === 'add' ? '+' : '-') + qty + ' Tabung',
+                isAdd: mode === 'add',
+                note: noteInput || defaultNote,
+                by: authState.currentUser ? authState.currentUser.name : 'Kasir'
+            });
+
+            document.getElementById('stock-form').reset();
+            document.getElementById('add-stock-qty').value = 1;
+            closeStockModal();
+            saveStateToCloud();
+            renderDashboard();
+            sendStockToGoogleSheet({
+                sheetTab: 'Stok',
+                type: mode === 'add' ? 'Tambah (' + labelJenis + ')' : 'Kurangi (' + labelJenis + ')',
+                dateStr: now.toLocaleDateString('id-ID'),
+                timeStr: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                qty: qty,
+                deltaText: (mode === 'add' ? '+' : '-') + qty + ' Tabung',
+                note: noteInput || defaultNote,
+                by: authState.currentUser ? authState.currentUser.name : 'Kasir'
+            });
+            showToast((mode === 'add' ? 'Stok bertambah +' : 'Stok berkurang -') + qty + ' ' + labelJenis + '.');
+        });
+
+        function openSettingsModal() {
+            document.getElementById('setting-price').value = appState.pricePerUnit;
+            document.getElementById('setting-sheet-url').value = appState.sheetWebhookUrl || '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        document.getElementById('settings-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var newPrice = parseInt(document.getElementById('setting-price').value, 10) || 26000;
+            var newUrl = document.getElementById('setting-sheet-url').value.trim();
+            appState.pricePerUnit = newPrice;
+            appState.sheetWebhookUrl = newUrl;
+            closeSettingsModal();
+            saveStateToCloud();
+            renderDashboard();
+            if (newUrl) {
+                syncAllDataToGoogleSheet();
+            } else {
+                showToast('Pengaturan harga disimpan.');
+            }
+        });
+
+        function postPayloadToSheet(url, payload) {
+            if (!url) return Promise.resolve(false);
+            try {
+                return fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).then(function() {
+                    return true;
+                }).catch(function() {
+                    return false;
+                });
+            } catch (e) {
+                return Promise.resolve(false);
+            }
+        }
+
+        function sendToGoogleSheet(record) {
+            if (!appState.sheetWebhookUrl) return;
+            var payload = Object.assign({ sheetTab: 'Penjualan' }, record);
+            postPayloadToSheet(appState.sheetWebhookUrl, payload).then(function(ok) {
+                var badge = document.getElementById('sheet-status-badge');
+                if (badge && ok) {
+                    badge.textContent = '📊 Sheet: Tersinkron';
+                }
+            });
+        }
+
+        function sendStockToGoogleSheet(stockEntry) {
+            if (!appState.sheetWebhookUrl) return;
+            postPayloadToSheet(appState.sheetWebhookUrl, stockEntry);
+        }
+
+        function sendAccountToGoogleSheet(account) {
+            if (!appState.sheetWebhookUrl || !account || !account.email) return;
+            postPayloadToSheet(appState.sheetWebhookUrl, {
+                sheetTab: 'AkunKasir',
+                email: account.email,
+                name: account.name || account.email.split('@')[0]
+            });
+        }
+
+        function loadAccountsFromGoogleSheet() {
+            var url = (appState.sheetWebhookUrl || '').trim();
+            if (!url) return;
+            try {
+                fetch(url)
+                    .then(function(res) { return res.json(); })
+                    .then(function(data) {
+                        if (data && Array.isArray(data.accounts)) {
+                            var changed = false;
+                            data.accounts.forEach(function(remoteAcc) {
+                                var email = (remoteAcc.email || '').trim().toLowerCase();
+                                if (!email) return;
+                                var localMatch = authState.accounts.find(function(a) {
+                                    return a.email.toLowerCase() === email;
+                                });
+                                if (!localMatch) {
+                                    authState.accounts.push({
+                                        email: email,
+                                        name: remoteAcc.name || email.split('@')[0],
+                                        username: email.split('@')[0],
+                                        provider: 'google'
+                                    });
+                                    changed = true;
+                                } else if (remoteAcc.name && localMatch.name !== remoteAcc.name) {
+                                    localMatch.name = remoteAcc.name;
+                                    changed = true;
+                                }
+                            });
+                            if (changed) {
+                                saveLocalBackup();
+                                renderSavedGoogleAccounts();
+                            }
+                        }
+                    })
+                    .catch(function() {});
+            } catch (e) {}
+        }
+
+        function copyAppsScriptCode() {
+            var codeEl = document.getElementById('apps-script-code');
+            if (!codeEl) return;
+            var text = codeEl.textContent || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showToast('Kode Google Apps Script berhasil disalin!');
+                }).catch(function() {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            try {
+                var area = document.createElement('textarea');
+                area.value = text;
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+                showToast('Kode Google Apps Script berhasil disalin!');
+            } catch (e) {
+                showToast('Silakan salin kode secara manual dari kotak script.');
+            }
+        }
+
+        function syncAllDataToGoogleSheet() {
+            var inputUrlEl = document.getElementById('setting-sheet-url');
+            var url = (inputUrlEl ? inputUrlEl.value.trim() : '') || (appState.sheetWebhookUrl || '').trim();
+            if (!url) {
+                showToast('Masukkan URL Webhook Google Apps Script terlebih dahulu.');
+                return;
+            }
+            appState.sheetWebhookUrl = url;
+            saveLocalBackup();
+
+            var jobs = [];
+            authState.accounts.forEach(function(acc) {
+                jobs.push(postPayloadToSheet(url, {
+                    sheetTab: 'AkunKasir',
+                    email: acc.email,
+                    name: acc.name || acc.email.split('@')[0]
+                }));
+            });
+            appState.sales.forEach(function(s) {
+                jobs.push(postPayloadToSheet(url, Object.assign({ sheetTab: 'Penjualan' }, s)));
+            });
+            appState.stockLogs.forEach(function(log) {
+                jobs.push(postPayloadToSheet(url, Object.assign({ sheetTab: 'Stok' }, log)));
+            });
+
+            if (!jobs.length) {
+                jobs.push(postPayloadToSheet(url, {
+                    sheetTab: 'Penjualan',
+                    id: 'PING-' + Date.now(),
+                    dateStr: new Date().toLocaleDateString('id-ID'),
+                    timeStr: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                    buyer: 'Koneksi Uji Coba Aplikasi Kasir Gas',
+                    qty: 0,
+                    total: 0,
+                    status: 'Terhubung',
+                    cashier: authState.currentUser ? authState.currentUser.name : 'Kasir'
+                }));
+            }
+
+            Promise.all(jobs).then(function() {
+                updateSheetBadge();
+                showToast('Data berhasil dikirim ke Google Sheet!');
+            });
+        }
+
+        function updateSheetBadge() {
+            var badge = document.getElementById('sheet-status-badge');
+            if (!badge) return;
+            if (appState.sheetWebhookUrl && appState.sheetWebhookUrl.trim()) {
+                badge.textContent = '📊 Sheet: Terhubung';
+            } else {
+                badge.textContent = '📊 Sheet: Belum Terhubung';
+            }
+        }
+
+        // ==================== RENDER DASHBOARD & TAB ====================
+        function setActiveBottomNav(key) {
+            ['kasir', 'riwayat', 'stok', 'atur'].forEach(function(k) {
+                var btn = document.getElementById('bnav-' + k);
+                if (btn) btn.classList.toggle('active', k === key);
+            });
+        }
+
+        function navigateBottom(target) {
+            setActiveBottomNav(target);
+            if (target === 'kasir') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(function() {
+                    var buyer = document.getElementById('buyer-name');
+                    if (buyer) buyer.focus();
+                }, 250);
+            } else if (target === 'riwayat') {
+                switchTab('sales');
+                var rep = document.getElementById('section-reports');
+                if (rep) rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (target === 'stok') {
+                switchTab('stock');
+                openStockModal('add');
+            } else if (target === 'atur') {
+                openSettingsModal();
+            }
+        }
+
+        function switchTab(tabName) {
+            ['sales', 'debt', 'stock'].forEach(function(t) {
+                document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+                document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+            });
+            if (tabName === 'stock') setActiveBottomNav('stok');
+            else if (tabName === 'sales' || tabName === 'debt') setActiveBottomNav('riwayat');
+        }
+
+        function renderDashboard() {
+            document.getElementById('header-price-badge').textContent = 'Harga: ' + formatRupiah(appState.pricePerUnit) + ' / Tabung';
+            updateSheetBadge();
+            updateSalePreview();
+
+            document.getElementById('stat-stock').textContent = appState.stockFilled + ' Tabung';
+            document.getElementById('stat-empty').textContent = 'Tabung kosong: ' + appState.stockEmpty;
+
+            var todayStr = new Date().toLocaleDateString('id-ID');
+            var todaySalesTotal = 0;
+            var todayQtyTotal = 0;
+            var totalPaid = 0;
+            var totalDebt = 0;
+            var debtList = [];
+
+            appState.sales.forEach(function(s) {
+                if (s.dateStr === todayStr) {
+                    todaySalesTotal += s.total;
+                    todayQtyTotal += s.qty;
+                }
+                if (s.status === 'Lunas') {
+                    totalPaid += s.total;
+                } else {
+                    totalDebt += s.total;
+                    debtList.push(s);
+                }
+            });
+
+            document.getElementById('stat-today-sales').textContent = formatRupiah(todaySalesTotal);
+            document.getElementById('stat-today-qty').textContent = todayQtyTotal + ' Tabung terjual hari ini';
+            document.getElementById('stat-total-paid').textContent = formatRupiah(totalPaid);
+            document.getElementById('stat-total-debt').textContent = formatRupiah(totalDebt);
+            document.getElementById('stat-debt-count').textContent = debtList.length + ' pelanggan belum lunas';
+
+            var salesTbody = document.getElementById('sales-tbody');
+            if (!appState.sales.length) {
+                salesTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">Belum ada transaksi penjualan.</td></tr>';
+            } else {
+                salesTbody.innerHTML = appState.sales.map(function(s) {
+                    var badgeClass = s.status === 'Lunas' ? 'pill-lunas' : 'pill-hutang';
+                    var payBtn = s.status !== 'Lunas'
+                        ? '<button type="button" class="btn-mini btn-mini-ok" onclick="markAsPaid(\'' + s.id + '\')">Lunasi</button>'
+                        : '';
+                    return '<tr>' +
+                        '<td>' + escapeHtml(s.dateStr) + '<br><small style="color:var(--muted)">' + escapeHtml(s.timeStr) + '</small></td>' +
+                        '<td><strong>' + escapeHtml(s.buyer) + '</strong>' + (s.note ? '<br><small style="color:var(--muted)">' + escapeHtml(s.note) + '</small>' : '') + '</td>' +
+                        '<td>' + s.qty + '</td>' +
+                        '<td><strong>' + formatRupiah(s.total) + '</strong></td>' +
+                        '<td><span class="' + badgeClass + '">' + escapeHtml(s.status) + '</span></td>' +
+                        '<td>' + payBtn + '<button type="button" class="btn-mini btn-mini-del" onclick="deleteSale(\'' + s.id + '\')">Hapus</button></td>' +
+                    '</tr>';
+                }).join('');
+            }
+
+            var debtTbody = document.getElementById('debt-tbody');
+            if (!debtList.length) {
+                debtTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Tidak ada pelanggan yang berhutang.</td></tr>';
+            } else {
+                debtTbody.innerHTML = debtList.map(function(s) {
+                    return '<tr>' +
+                        '<td>' + escapeHtml(s.dateStr) + ' ' + escapeHtml(s.timeStr) + '</td>' +
+                        '<td><strong>' + escapeHtml(s.buyer) + '</strong></td>' +
+                        '<td>' + s.qty + ' Tabung</td>' +
+                        '<td style="color:var(--warning);font-weight:700;">' + formatRupiah(s.total) + '</td>' +
+                        '<td><button type="button" class="btn-mini btn-mini-ok" onclick="markAsPaid(\'' + s.id + '\')">Tandai Lunas</button></td>' +
+                    '</tr>';
+                }).join('');
+            }
+
+            var stockTbody = document.getElementById('stock-tbody');
+            if (!appState.stockLogs.length) {
+                stockTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Belum ada riwayat penambahan atau pengurangan stok.</td></tr>';
+            } else {
+                stockTbody.innerHTML = appState.stockLogs.map(function(log) {
+                    var isAdd = typeof log.isAdd === 'boolean' ? log.isAdd : true;
+                    var deltaColor = isAdd ? 'var(--primary)' : 'var(--danger)';
+                    var deltaText = log.deltaText || ('+' + log.qty + ' Tabung');
+                    var typeText = log.type || 'Penyesuaian Stok';
+                    return '<tr>' +
+                        '<td>' + escapeHtml(log.time) + '</td>' +
+                        '<td>' + escapeHtml(typeText) + '</td>' +
+                        '<td style="color:' + deltaColor + ';font-weight:700;">' + escapeHtml(deltaText) + '</td>' +
+                        '<td>' + escapeHtml(log.note) + '</td>' +
+                        '<td>' + escapeHtml(log.by) + '</td>' +
+                    '</tr>';
+                }).join('');
+            }
+        }
+
+        function exportCSV() {
+            if (!appState.sales.length) {
+                showToast('Belum ada data transaksi untuk diunduh.');
+                return;
+            }
+            var rows = [['ID', 'Tanggal', 'Jam', 'Pembeli', 'Jumlah', 'Harga Satuan', 'Total', 'Status', 'Catatan', 'Kasir']];
+            appState.sales.forEach(function(s) {
+                rows.push([s.id, s.dateStr, s.timeStr, '"' + s.buyer + '"', s.qty, s.price, s.total, s.status, '"' + (s.note || '') + '"', '"' + s.cashier + '"']);
+            });
+            var csvContent = 'data:text/csv;charset=utf-8,' + rows.map(function(r) { return r.join(','); }).join('\n');
+            var link = document.createElement('a');
+            link.setAttribute('href', encodeURI(csvContent));
+            link.setAttribute('download', 'laporan_kasir_gas.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // ==================== INISIALISASI INSTAN ====================
+        loadLocalBackup();
+        renderSavedGoogleAccounts();
+        loadAccountsFromGoogleSheet();
+        if (authState.currentUser) {
+            completeLoginSession(authState.currentUser, false);
+        }
+    </script>
+</body>
+</html>
